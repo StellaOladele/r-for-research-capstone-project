@@ -1,0 +1,146 @@
+---
+title: "CO2 Emission from Ceral Food Production"
+author: "Stella Oladele"
+format: html
+editor: visual
+---
+
+## Introduction
+
+Cereal food production involves several activities that contribute to carbon dioxide (CO₂) emissions, including agricultural operations, energy consumption during processing, transportation, and storage. The amount of CO₂ emitted varies across cereal types, production systems, and geographical regions. Examining CO₂ emissions from cereal food production can help identify emission patterns, assess variations over time, and provide insights into the environmental implications of cereal production. The detriment of Co2 emission in cereal production could include:
+
+1.  Global warming
+2.  Changes in cereal productivity
+3.  Disruption of cereal production system
+4.  Reduced agricultural productivity
+5.  Food Insecurity as cereals are among the most eaten food crops
+
+![](images/clipboard-2325226848.png)
+
+getty image
+
+**Data Description**
+
+The dataset used for this analysis is an extract from Ritchie (2021). It presents data on CO₂ emissions associated with the conversion of forest land for the production of rice, wheat and other cereal products across 44 countries.
+
+The dataset contains 132 observations and five variables: "entity", "code", "product", "emission" and "per_capita_emission". The "entity" variable identifies the country, while "code" represents its corresponding country code. The "product" variable identifies the cereal category, while "emission" represents total CO₂ emissions in tonnes. The "per_capita_emission" variable represents emissions per person. These variables provide the basis for examining and comparing CO₂ emissions across countries and cereal product categories.
+
+An additional variable, "emission_kt", was created by converting the original CO₂ emission values from tonnes to kilotonnes (kt) to make the emission values easier to interpret and compare.
+
+## 
+
+### Install required packages
+
+```{r}
+install.packages("tidyverse")
+install.packages("janitor")
+install.packages("tinytex")
+install.packages("skimr")
+install.packages("rstatix")
+```
+
+**Load required packages**
+
+```{r}
+library(tidyverse)
+library(janitor)
+library(tinytex)
+library(skimr)
+library(rstatix)
+```
+
+**Data Importation**
+
+The dataset used for this analysis was imported from a csv file.
+
+```{r}
+emission_data <- read_csv("data/emission_data.csv")
+emission_data
+str(emission_data)
+```
+
+```{r}
+str(emission_data)
+```
+
+```{r}
+head(emission_data)
+```
+
+```{r}
+tail(emission_data)
+```
+
+```{r}
+dim(emission_data)
+```
+
+Data Cleaning
+
+```{r}
+Check missing values in each column
+colSums(is.na(emission_data))
+
+```
+
+```{r}
+Count duplicate rows
+sum(duplicated(emission_data))
+```
+
+```{r}
+Check column names
+names(emission_data)
+```
+
+```{r}
+emission_data <-
+  clean_names(emission_data)
+```
+
+```{r}
+Convert emission from tonnes to kilotonnes
+  # 1 kilotonne = 1,000 tonnes
+  emission_data$emission_kt <- emission_data$emission / 1000
+```
+
+```{r}
+head(emission_data)
+```
+
+**Exploratory data analysis**
+
+```{r}
+dim(emission_data)
+
+```
+
+```{r}
+summary(emission_data)
+```
+
+```{r}
+ggplot(emission_data, aes(x = emission))+
+  geom_histogram(bins = 30, fill = "blue", colour = "orange")+
+  scale_x_log10() +
+  labs ()
+title = "Distribution of Total CO2 Emissions"
+x = "Total CO2 Emissions (tonnes, log scale)"
+    y = "Frequency"
+     )+ 
+  theme_minimal()
+  
+```
+
+```{r}
+ggplot(emission_data, aes(x = emission))+
+  geom_histogram(bins = 30, fill = "blue", colour = "orange")+
+  scale_x_log10() +
+  labs ()
+title = "Distribution of Total CO2 Emissions"
+x = "Total CO2 Emissions (tonnes, log scale)"
+y = "Frequency"
+)+ 
+    theme_minimal()
+  
+```
