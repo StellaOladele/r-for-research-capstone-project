@@ -192,7 +192,6 @@ ggplot(emission_data, aes(x = per_capital_emission, y = emission, colour = produ
   )
 ```
 
-
 ```{r}
 ggplot(emission_data, aes(x = per_capital_emission, y = emission, colour = products))+
   geom_point(alpha = 0.5) +
@@ -208,8 +207,3 @@ ggplot(emission_data, aes(x = per_capital_emission, y = emission, colour = produ
 
 
 ```
-
-
-
-
-
