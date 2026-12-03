@@ -156,3 +156,60 @@ y = "Frequency"
 )+
     theme_minimal()
 ```
+
+```{r}
+library(tidyverse)
+```
+
+```{r}
+ggplot(emission_data, aes(x = products, y = emission)) +
+  geom_boxplot( fill = "yellow")+
+  scale_y_log10()+
+  labs(
+    title = "CO2 emission by cereal products",
+    x = "Cereal products",
+    y = "Total CO2 emission (tonnes)"
+  )
+```
+
+```{r}
+# install.packages("knitr")
+# install.packages("rmarkdown")
+```
+
+```{r}
+# library(tidyverse)
+```
+
+```{r}
+ggplot(emission_data, aes(x = per_capital_emission, y = emission, colour = products))+
+ geom_point()+
+  labs(
+    title = "Total CO2 Emissions vs Capital Emission by Products",
+    x = "Per Capital Emissions",
+    y = "Total CO2 Emissions (tonnes)",
+    colours = "cereal product"
+  )
+```
+
+
+```{r}
+ggplot(emission_data, aes(x = per_capital_emission, y = emission, colour = products))+
+  geom_point(alpha = 0.5) +
+  scale_x_log10() +
+  scale_y_log10() +
+  labs(
+    title = "Total CO2 Emissions vs Capital Emission by Products",
+    x = "Per Capital Emissions",
+    y = "Total CO2 Emissions (tonnes)",
+    colour = "cereal product"
+  )
+  theme_minimal()
+
+
+```
+
+
+
+
+
