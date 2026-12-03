@@ -17,11 +17,9 @@ Cereal food production involves several activities that contribute to carbon dio
 
 ![](images/clipboard-2325226848.png)
 
-getty image
-
 **Data Description**
 
-The dataset used for this analysis is an extract from Ritchie (2021). It presents data on CO₂ emissions associated with the conversion of forest land for the production of rice, wheat and other cereal products across 44 countries.
+The dataset is an extract from Ritchie (2021). It presents data on CO₂ emissions associated with the conversion of forest land for the production of rice, wheat and other cereal products across 44 countries.
 
 The dataset contains 132 observations and five variables: "entity", "code", "product", "emission" and "per_capita_emission". The "entity" variable identifies the country, while "code" represents its corresponding country code. The "product" variable identifies the cereal category, while "emission" represents total CO₂ emissions in tonnes. The "per_capita_emission" variable represents emissions per person. These variables provide the basis for examining and comparing CO₂ emissions across countries and cereal product categories.
 
@@ -31,13 +29,7 @@ An additional variable, "emission_kt", was created by converting the original CO
 
 ### Install required packages
 
-```{r}
-install.packages("tidyverse")
-install.packages("janitor")
-install.packages("tinytex")
-install.packages("skimr")
-install.packages("rstatix")
-```
+`{r}Required packages installed}`
 
 **Load required packages**
 
@@ -77,19 +69,18 @@ dim(emission_data)
 
 Data Cleaning
 
-```{r}
 Check missing values in each column
+
+```{r}
 colSums(is.na(emission_data))
 
 ```
 
 ```{r}
-Count duplicate rows
 sum(duplicated(emission_data))
 ```
 
 ```{r}
-Check column names
 names(emission_data)
 ```
 
@@ -99,7 +90,6 @@ emission_data <-
 ```
 
 ```{r}
-Convert emission from tonnes to kilotonnes
   # 1 kilotonne = 1,000 tonnes
   emission_data$emission_kt <- emission_data$emission / 1000
 ```
@@ -123,11 +113,11 @@ summary(emission_data)
 ggplot(emission_data, aes(x = emission))+
   geom_histogram(bins = 30, fill = "blue", colour = "orange")+
   scale_x_log10() +
-  labs ()
-title = "Distribution of Total CO2 Emissions"
-x = "Total CO2 Emissions (tonnes, log scale)"
+  labs (
+title = "Distribution of Total CO2 Emissions",
+x = "Total CO2 Emissions (tonnes, log scale)",
     y = "Frequency"
-     )+ 
+     ) + 
   theme_minimal()
   
 ```
@@ -136,11 +126,33 @@ x = "Total CO2 Emissions (tonnes, log scale)"
 ggplot(emission_data, aes(x = emission))+
   geom_histogram(bins = 30, fill = "blue", colour = "orange")+
   scale_x_log10() +
-  labs ()
-title = "Distribution of Total CO2 Emissions"
-x = "Total CO2 Emissions (tonnes, log scale)"
+  labs (
+title = "Distribution of Total CO2 Emissions",
+x = "Total CO2 Emissions (tonnes, log scale)",
 y = "Frequency"
-)+ 
+    )+ 
     theme_minimal()
   
+```
+
+```{r}
+ggplot(emission_data, aes(x = products)) +
+  geom_bar(fill = "green") +
+  labs(
+    title = "Distribution of Cereal Products",
+    x = "Cereal Product",
+    y = "Frequency"
+  )
+```
+
+```{r}
+ggplot(emission_data, aes(x = emission))+
+  geom_histogram(bins = 30, fill = "blue", colour = "orange")+
+  scale_x_log10() +
+  labs (
+title = "Distribution of Total CO2 Emissions",
+x = "Total CO2 Emission (tonnes, log scale)",
+y = "Frequency"
+)+
+    theme_minimal()
 ```
