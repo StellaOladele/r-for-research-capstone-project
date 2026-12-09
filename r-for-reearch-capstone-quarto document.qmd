@@ -1,11 +1,13 @@
 ---
 title: "CO2 Emission from Ceral Food Production"
 author: "Stella Oladele"
-format: html
+format: typst
 editor: visual
 ---
 
 ## Introduction
+
+Cereal grains are widely used as staple, therefore ensuring a steady supply of food globally requires cereal production, and South Asia contributes significantly to this endeavor. However, the global food system is thought to be responsible for around one-fourth of all greenhouse gas (GHG) (Kibria et al., 2023).
 
 Cereal food production involves several activities that contribute to carbon dioxide (CO₂) emissions, including agricultural operations, energy consumption during processing, transportation, and storage. The amount of CO₂ emitted varies across cereal types, production systems, and geographical regions. Examining CO₂ emissions from cereal food production can help identify emission patterns, assess variations over time, and provide insights into the environmental implications of cereal production. The detriment of Co2 emission in cereal production could include:
 
@@ -136,23 +138,27 @@ y = "Frequency"
 ```
 
 ```{r}
+#| label: Barchart
 ggplot(emission_data, aes(x = products)) +
   geom_bar(fill = "green") +
   labs(
     title = "Distribution of Cereal Products",
     x = "Cereal Product",
-    y = "Frequency"
+    y = "Frequency",
+    caption = "Data Source: CO2 Emission from Cereal Production | Graphics by Stella"
   )
 ```
 
 ```{r}
+#| label: Histogram
 ggplot(emission_data, aes(x = emission))+
   geom_histogram(bins = 30, fill = "blue", colour = "orange")+
   scale_x_log10() +
   labs (
 title = "Distribution of Total CO2 Emissions",
 x = "Total CO2 Emission (tonnes, log scale)",
-y = "Frequency"
+y = "Frequency",
+caption = "Data Source: CO2 Emission from Cereal Production | Graphics by Stella"
 )+
     theme_minimal()
 ```
@@ -162,14 +168,17 @@ library(tidyverse)
 ```
 
 ```{r}
+#| label: Boxplot
 ggplot(emission_data, aes(x = products, y = emission)) +
   geom_boxplot( fill = "yellow")+
   scale_y_log10()+
   labs(
-    title = "CO2 emission by cereal products",
+  title = "CO2 emission by cereal products",
     x = "Cereal products",
-    y = "Total CO2 emission (tonnes)"
-  )
+    y = "Total CO2 emission (tonnes)",
+    caption = "Data Source: CO2 Emission from Cereal Production | Graphics by Stella"
+  )+
+  theme_classic()
 ```
 
 ```{r}
@@ -188,7 +197,8 @@ ggplot(emission_data, aes(x = per_capital_emission, y = emission, colour = produ
     title = "Total CO2 Emissions vs Capital Emission by Products",
     x = "Per Capital Emissions",
     y = "Total CO2 Emissions (tonnes)",
-    colours = "cereal product"
+    colours = "cereal product",
+    caption = "Data Source: CO2 Emission from Cereal Production | Graphics by Stella"
   )
 ```
 
@@ -201,9 +211,73 @@ ggplot(emission_data, aes(x = per_capital_emission, y = emission, colour = produ
     title = "Total CO2 Emissions vs Capital Emission by Products",
     x = "Per Capital Emissions",
     y = "Total CO2 Emissions (tonnes)",
-    colour = "cereal product"
+    colour = "cereal product",
+    caption = "Data Source: CO2 Emission from Cereal Production | Graphics by Stella"
   )
   theme_minimal()
 
 
+```
+
+Interpretation of Descriptive Statistics
+
+Regarding log transformation or scaling: The data is right-skewed, a log transformation helps to reduce the influence of extreme values and improve the visualisation of the distribution. This makes it easier to observe patterns among observations with lower and higher emission values.
+
+The descriptive statistics reveal considerable variation in emissions associated with forest land conversion for cereal production across the observations. The mean emission value (933,255) is substantially higher than the median (79,844), indicating a positively skewed distribution. This suggests that while many observations have relatively lower emission values, a few observations recorded high emissions, which increase the overall average.
+
+Adding more concept to the barchart
+
+```{r}
+ggplot(emission_data, aes(x = products)) +
+  geom_bar(fill = c("green", "blue", "yellow")) +
+  labs(
+    title = "Distribution of Cereal Products",
+    x = "Cereal Product",
+    y = "Frequency", 
+    Subtitle = "Each product has the same number of records because every country reports all three products",
+    caption = "Data Source: CO2 Emission from Cereal Production | Graphics by Stella"
+  ) +
+  theme_bw(base_size = 12)
+
+```
+
+Inferential Statistical analysis
+
+t-test: I wont be using t test cause its more than one group
+
+```{r}
+anova_1 <- aov(emission_kt ~ products, data = emission_data) 
+anova_2 <- aov(log(emission_kt) ~ products, data = emission_data)
+```
+
+```{r}
+summary(anova_1)  
+```
+
+```{r}
+summary(anova_2)  
+```
+
+```{r}
+TukeyHSD(anova_2)
+```
+
+```{r}
+tukey_hsd(anova_2)
+```
+
+```{r}
+TukeyHSD(anova_1)
+```
+
+```{r}
+tukey_hsd(anova_1)
+```
+
+```{r}
+exp(.8)
+```
+
+```{r}
+exp(-3.17)
 ```
